@@ -18,9 +18,11 @@ router.get('/profile', isLoggedIn, (req, res) => {
   res.status(200).json(req.user)
 })
 
-router.get('/logout', isLoggedIn, (req, res) => {
-  req.logout()
-  res.redirect('/')
+router.get('/logout', isLoggedIn, (req, res, next) => {
+  req.logout((err) => {
+    if (err) { return next(err) }
+    res.redirect('/')
+  })
 })
 
 module.exports = router
