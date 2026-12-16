@@ -31,6 +31,38 @@ router.post('/add', isLoggedIn, (req, res) => {
   })
 })
 
+router.get('/edit/:wishId', isLoggedIn, (req, res) => {
+  items.getWish(req.params.wishId, req.user.userId, function (err, wish) {
+    if (err) throw err
+    if (!wish) {
+      req.flash('itemMessage', 'Item not found or you do not own it.')
+      return res.redirect('/')
+    }
+    res.render('edit', { wish: wish, itemMessage: req.flash('itemMessage') })
+  })
+})
+
+router.post('/edit/:wishId', isLoggedIn, (req, res) => {
+  var rawPrice = String(req.body.price || '').replace(/[^0-9.-]+/g, '')
+  var price = Number(rawPrice)
+  if (!req.body.description || !rawPrice || !Number.isFinite(price)) {
+    req.flash('itemMessage', 'Please provide a description and valid price.')
+    return res.redirect('/items/edit/' + encodeURIComponent(req.params.wishId))
+  }
+
+  var itemData = {
+    desc: req.body.description,
+    url: req.body.url || null,
+    price: price
+  }
+
+  items.updateWish(req.params.wishId, req.user.userId, itemData, req.body.mustHave ? 1 : 0, function (err, result) {
+    if (err) throw err
+    req.flash('itemMessage', result ? 'Item updated.' : 'Item not found or you do not own it.')
+    res.redirect('/')
+  })
+})
+
 router.get('/remove/:wishId', isLoggedIn, (req, res) => {
   var wishId = req.params.wishId
   items.removeWish(wishId, req.user.userId, function (err, result) {

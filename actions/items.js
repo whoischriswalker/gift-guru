@@ -47,6 +47,22 @@ module.exports = {
       })
     })
   },
+  getWish: function (wishId, userId, done) {
+    var query = 'SELECT items.desc, items.url, items.price, wishes.wishId, IF(wishes.mustHave, TRUE, null) mustHave FROM wishes INNER JOIN items ON wishes.itemId = items.itemId WHERE wishes.wishId = ? AND wishes.userId = ?'
+
+    pool.query(query, [wishId, userId], function (err, wishes) {
+      if (err) return done(err)
+      return done(null, wishes[0])
+    })
+  },
+  updateWish: function (wishId, userId, itemData, mustHave, done) {
+    var query = 'UPDATE wishes INNER JOIN items ON wishes.itemId = items.itemId SET items.desc = ?, items.url = ?, items.price = ?, wishes.mustHave = ? WHERE wishes.wishId = ? AND wishes.userId = ?'
+
+    pool.query(query, [itemData.desc, itemData.url, itemData.price, mustHave, wishId, userId], function (err, result) {
+      if (err) return done(err)
+      return done(null, result.affectedRows > 0)
+    })
+  },
   removeWish: function (wishId, userId, done) {
     pool.query('DELETE FROM wishes WHERE wishId = ? AND userId = ?', [wishId, userId], function (err, result) {
       if (err) return done(err)

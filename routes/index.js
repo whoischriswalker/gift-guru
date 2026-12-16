@@ -7,12 +7,13 @@ router.get('/', isLoggedIn, (req, res) => {
   const user = req.user
   const lastYear = new Date().getFullYear() - 1
   const message = req.flash('addItemMessage') || req.flash('removeItemMessage')
+  const itemMessage = req.flash('itemMessage')
 
   items.getWishList(req.user.userId, function (err, wishes) {
     if (err) throw err
     items.getWishListHistory(req.user.userId, function (err, oldWishes) {
       if (err) throw err    
-      var pageData = new fnPageData(user, wishes, oldWishes, message, lastYear)
+      var pageData = new fnPageData(user, wishes, oldWishes, message, itemMessage, lastYear)
       res.render('index', pageData)
     })
   })
@@ -41,10 +42,11 @@ function isLoggedIn (req, res, next) {
 }
 
 // create pageData object for logged in user
-function fnPageData (user, wishes, oldWishes, message, lastYear) {
+function fnPageData (user, wishes, oldWishes, message, itemMessage, lastYear) {
   this.user = user
   this.wishes = wishes
   this.message = message
+  this.itemMessage = itemMessage
   this.oldWishes = oldWishes
   this.lastYear = lastYear
 }

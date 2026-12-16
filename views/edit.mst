@@ -1,0 +1,28 @@
+{{>header}}
+<main role="main" class="container">
+  <h1 class="h2">Edit wishlist item</h1>
+  {{#itemMessage}}
+  <div class="alert alert-info">{{.}}</div>
+  {{/itemMessage}}
+  <form method="POST" action="/items/edit/{{wish.wishId}}">
+    <div class="form-group my-3">
+      <label for="url">URL</label>
+      <input type="url" class="form-control" id="url" name="url" value="{{wish.url}}" placeholder="https://example.com">
+    </div>
+    <div class="form-group my-3">
+      <label for="description">Description</label>
+      <input type="text" class="form-control" id="description" name="description" value="{{wish.desc}}" required>
+    </div>
+    <div class="form-group my-3">
+      <label for="price">Price</label>
+      <input type="text" class="form-control" id="price" name="price" value="{{wish.price}}" required>
+    </div>
+    <div class="form-check my-3">
+      <input class="form-check-input" type="checkbox" id="mustHave" name="mustHave" value="1" {{#wish.mustHave}}checked{{/wish.mustHave}}>
+      <label class="form-check-label" for="mustHave">Must Have</label>
+    </div>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+    <a class="btn btn-secondary" href="/">Cancel</a>
+  </form>
+</main>
+{{>footer}}
