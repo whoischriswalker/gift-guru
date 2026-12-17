@@ -28,3 +28,15 @@ body {
   background-color: #f5f5f5;
   text-align: center;
 }
+
+.wish-description {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .wish-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
