@@ -12,21 +12,6 @@
 </div>
 <hr>
 <div class="row">
-  <div class="col-md-12" id="addFriendForm">
-    <form method="POST" action="/friends/add/{{userId}}">
-    <div class="form-row align-items-center">
-      <div class="col-sm-12 col-md-3 mr-md-1 my-2">
-        <input type="text" class="form-control typeahead" data-provide="typeahead" autocomplete="off">
-      </div>
-      <div class="col-auto my-2">
-       <button class="btn btn-primary btn-block" type="submit">Search</button>
-      </div>
-    </div>
-    </form>
-    <hr>
-  </div>
-</div>
-<div class="row">
   <div class="col-md-12">
     {{#friends}}
     <ul class="list-group">
